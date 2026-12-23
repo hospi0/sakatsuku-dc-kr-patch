@@ -97,7 +97,7 @@ class A:
         hfill(s.I,(x0,y0,x1,y1),grow(bad,g))
         if t: s.draw(box or bb or (x0,y0,x1,y1),t,_auto=cols[0],**o)
 
-    def h(s,x0,y0,x1,y1,t,H=None,echo=None,eo=(2,-5),wg=800,slant=0,sx=1.05,sh=None,sho=(2,2),w=None,al='l',erase=True,cols=None,shb=0,box=None,mask=None):
+    def h(s,x0,y0,x1,y1,t,H=None,echo=None,eo=(2,-5),wg=800,slant=0,sx=1.05,sh=None,sho=(2,2),w=None,al='l',erase=True,cols=None,shb=0,box=None,mask=None,dx=0):
         """가로 그라데이션 글자. echo=(색) 이면 뒤에 어긋난 색 글자"""
         b=s.ink((x0,y0,x1,y1),mask)
         if b is None: print('  빈칸',s.i,(x0,y0,x1,y1),t); return
@@ -107,7 +107,7 @@ class A:
         if cols is not None: C=[np.asarray(c,float) for c in cols]
         if erase: s.I[y0:y1,x0:x1]=0
         bb=box or (b[0],b[1],(b[0]+w) if w else max(b[2],b[0]+10),b[3]); H=H or (b[3]-b[1])*.8
-        J=np.zeros_like(s.I); put(J,bb,t,(255,255,255),al=al,H=H,wg=wg,slant=slant,sx=sx,minsx=.4); M=J[...,3]/255
+        J=np.zeros_like(s.I); put(J,bb,t,(255,255,255),al=al,H=H,wg=wg,slant=slant,sx=sx,minsx=.4,dx=dx); M=J[...,3]/255
         xs=np.nonzero(M.max(0)>.2)[0]; g=np.linspace(xs[0],xs[-1]+1,len(C)); X=np.arange(M.shape[1]); F=np.stack([np.interp(X,g,[c[i] for c in C]) for i in range(3)],1)[None]
         F=np.broadcast_to(F,(*M.shape,3))
         if echo is not None: over(s.I,rgba.roll(M,*eo) if False else shift(M,eo),(*echo,255))
