@@ -34,7 +34,7 @@
 - 안 옮긴 글 212개는 거의 개발용 문구·금칙어·이름 입력 글자표.
 
 ## v0.9 전체 한글화 (2026-12-23)
-- 결과 = `build/track5.bin` md5 3f335016375a2bfe6097df5702d2bd6b(바뀐 섹터 38,368, 범위 밖 0, 되읽기 다름 0). F: 원래 폴더 트랙 5 덮어씀(md5 같음). 배포 zip md5 C87DA2AF6E54D563D1DDDF82D1966985, GitHub 비공개 v0.9. **실기 확인 전.**
+- 결과 = `build/track5.bin` md5 b824b3ac797e326f1c5715a25101ab6f(바뀐 섹터 38,368, 범위 밖 0, 되읽기 다름 0). F: 원래 폴더 트랙 5 덮어씀(md5 같음). 배포 zip md5 D96EEA3223BB5AA0926CB37280EB5B75, GitHub 비공개 v0.9. **실기 확인 전.**
 - 빌드 = `bash build_all.sh`(차례 고정, 이름표가 글자를 더할 수 있어 글꼴은 이름 뒤). 배포 = `python tools/make_dist.py`.
 - 글꼴이 한자 자리를 덮으므로 한자 글이 하나라도 안 바뀌면 엉뚱한 한글로 보인다(円·億·월·일 포함).
 - 중계 글: `trans/bc/*.txt`(번호는 bc_units.json) + 이름·숫자·팀은 `bc_auto.py` → `build_bcast.py`(build/sectors.pkl).

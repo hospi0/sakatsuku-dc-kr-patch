@@ -2,6 +2,13 @@
 import sys; sys.path.insert(0,'tools'); from atl import *
 import gfx3
 CY=(190,255,255); W2=[(255,255,255),(200,255,255)]; YE=[(255,245,80),(235,220,40)]
+def left(a,z,t,X,**o):
+    """원문 글자 높이에 두되 흰 글자의 왼끝을 모든 줄에서 X 로 맞춤"""
+    b=a.ink(z); x0,y0,x1,y1=z; a.I[y0:y1,x0:x1]=0; k=a.I.copy(); x=X
+    for _ in range(3):
+        a.I[:]=k; a.draw((x,b[1],x1,b[3]),t,**o); p=a.I[y0:y1,x0:x1]; e=x0+int(np.nonzero(((p[...,3]>128)&(p[...,:3].min(2)>150)).any(0))[0][0])
+        if e==X: break
+        x+=X-e
 def ymw(a,xs,y0,y1,H):
     for x0,x1,t in xs: a.draw((x0,y0,x1,y1),t,H=H,slant=0,sx=.95,wg=800,fill=W2,al='c')
 def run():
@@ -27,7 +34,7 @@ def run():
     L='간단 선택|대회 형식|경기 형식|참가 팀|스타디움|선수 규정'.split('|')
     for i in (1299,1303):
         a=A(i,H=19,sho=(2,2),wg=600)
-        for k,t in enumerate(L): a.c(8,(40 if k==0 else 42)+k*32,128,70+k*32,t,slant=.1,sx=1.1,fill=[(255,255,255),(225,225,225)])
+        for k,t in enumerate(L): left(a,(8,(40 if k==0 else 42)+k*32,128,70+k*32),t,18,slant=.1,sx=1.1,fill=[(255,255,255),(225,225,225)])
         if i==1299: a.c(140,238,252,265,'결정',H=20,al='c',wg=750); a.c(284,238,396,265,'경기 시작',H=20,al='c',wg=750)
         else: a.c(190,238,476,265,'경기 시작',H=20,al='c',wg=750,gap=2,sx=1.1)
         a.bg(434,276,510,310,''); a.bg(434,314,510,348,''); f=(170,170,170) if i==1299 else (235,235,255)
