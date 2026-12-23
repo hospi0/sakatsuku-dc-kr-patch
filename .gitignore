@@ -1,0 +1,20 @@
+# 허용 목록 방식: 소스·문서·번역(원문 없는 것)만 올린다(ROM·빌드 결과물 금지)
+*
+!.gitignore
+!README.md
+!build_all.sh
+!tools/
+!tools/*.py
+!docs/
+!docs/*.md
+!trans/
+!trans/charmap.txt
+!trans/bc/
+!trans/bc/*.txt
+!trans/ko/
+!trans/ko/L*.txt
+!trans/ko/P*.txt
+!trans/ko/U.txt
+__pycache__/
+trans/ko/person*.txt
+trans/ko/place.txt
